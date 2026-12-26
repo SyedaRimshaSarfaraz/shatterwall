@@ -1,0 +1,21 @@
+{
+  "name": "shatterwall",
+  "version": "3.1.0",
+  "license": "MIT",
+  "private": true,
+  "description": "A bank login you can really inject, and a small rule-based web application firewall that tries to stop you.",
+  "author": "Syeda Rimsha Sarfaraz",
+  "type": "commonjs",
+  "main": "server/waf.js",
+  "bin": {
+    "shatterwall": "server/cli.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node examples/demo.js",
+    "benchmark": "node benchmark/run.js"
+  }
+}

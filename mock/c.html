@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shatterwall</title>
+<style>
+@font-face{font-family:Site;src:url(../site/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:SiteCond;src:url(../site/fonts/archivo-cond.woff2) format("woff2");font-weight:400 700;font-stretch:62% 100%;font-display:swap}
+@font-face{font-family:SiteMono;src:url(../site/fonts/jetbrains-mono.woff2) format("woff2");font-weight:500;font-display:swap}
+*{box-sizing:border-box;margin:0}
+:root{--bg:#0a0c10;--panel:#0f1217;--mono:SiteMono,ui-monospace,monospace;--am:#ffb13b;--red:#ff5d5d;--grn:#49d68a;--dim:#737e8c;--line:#1b2027;--ink:#e9edf2}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:440 16px/1.6 Site,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;position:relative}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(#ffffff06 1px,transparent 1px) 0 0/100% 30px,linear-gradient(90deg,#ffffff06 1px,transparent 1px) 0 0/30px 100%;opacity:.5}
+body::after{content:"";position:fixed;inset:0;background:radial-gradient(50% 50% at 85% 20%,#2a1a0033,transparent 60%),radial-gradient(45% 45% at 15% 90%,#2a000033,transparent 60%)}
+.top{position:relative;z-index:2;display:flex;align-items:center;gap:22px;padding:16px 40px;border-bottom:1px solid var(--line);font:600 12.5px var(--mono);color:var(--dim)}
+.brand{display:flex;align-items:center;gap:10px;font:720 17px Site;color:var(--ink);letter-spacing:-.01em}
+.brand i{width:10px;height:10px;background:var(--am);box-shadow:0 0 12px var(--am);transform:rotate(45deg)}
+.top .s{margin-left:auto;display:flex;gap:20px;align-items:center}
+.top .s b{color:var(--grn)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--grn);box-shadow:0 0 9px var(--grn);display:inline-block;margin-right:7px;animation:p 1.5s infinite}
+@keyframes p{50%{opacity:.3}}
+.wrap{position:relative;z-index:2;max-width:1220px;margin:0 auto;padding:0 40px;height:calc(100% - 53px);display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.kick{font:600 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--am);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.kick::before{content:"";width:28px;height:1px;background:var(--am)}
+h1{font:760 clamp(44px,5.6vw,72px)/.98 SiteCond,Site,sans-serif;font-stretch:80%;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--am)}
+p.l{color:#aeb7c2;font-size:19px;line-height:1.55;max-width:42ch;margin:22px 0 32px}
+.cta{display:flex;gap:13px}
+.btn{font-weight:620;font-size:15px;padding:13px 24px;border-radius:7px;text-decoration:none}
+.btn.k{background:var(--am);color:#1a1000;box-shadow:0 0 26px #ffb13b33}
+.btn.g{color:var(--ink);border:1px solid #2a323c}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:38px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.kpis div{background:var(--panel);padding:16px 18px}
+.kpis b{display:block;font:720 28px/1 SiteCond;font-stretch:84%;font-variant-numeric:tabular-nums}
+.kpis div:nth-child(1) b{color:var(--grn)}.kpis div:nth-child(2) b{color:var(--ink)}.kpis div:nth-child(3) b{color:var(--ink)}
+.kpis span{font-size:12.5px;color:var(--dim)}
+/* panel */
+.mon{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 70px -36px #000}
+.mh{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--line);font:600 12px var(--mono);color:var(--dim)}
+.mh .r{color:var(--red)}
+.radar{position:relative;height:200px;display:grid;place-items:center;border-bottom:1px solid var(--line);overflow:hidden}
+.radar .g{position:absolute;width:300px;height:300px;border-radius:50%;border:1px solid #1f2731}
+.radar .g.g2{width:200px;height:200px}.radar .g.g3{width:100px;height:100px}
+.radar .sweep{position:absolute;width:300px;height:300px;border-radius:50%;background:conic-gradient(from 0deg,#ffb13b44,transparent 70%)}
+.radar .blip{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
+.radar .b1{top:60px;left:58%}.radar .b2{bottom:54px;left:40%}.radar .b3{top:92px;left:34%;background:var(--am);box-shadow:0 0 12px var(--am)}
+.log{font:500 12.5px/1.9 var(--mono);padding:14px 16px}
+.log .t{color:var(--dim)}
+.log .row{display:flex;gap:10px;align-items:baseline}
+.log .bl{color:var(--grn)}.log .at{color:var(--red)}.log .wa{color:var(--am)}
+.log code{color:#c3ccd6}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;gap:28px}.top .s span:not(.live){display:none}}
+</style></head><body>
+<div class="top"><span class="brand"><i></i>Shatterwall</span><span>DETECTION</span><span>LIVE DEMO</span><span>EVIDENCE</span><span class="s"><span class="live"><span class="dot"></span>MONITORING</span><span>RULES <b>53</b></span><span>BLOCKED <b>9/10</b></span></span></div>
+<div class="wrap">
+<div>
+<div class="kick">rule-based web application firewall</div>
+<h1>See the attack.<br><em>Stop the attack.</em></h1>
+<p class="l">Shatterwall inspects every request in real time, scores the threat and shows you exactly why it blocked — 53 readable rules, no black box.</p>
+<div class="cta"><a class="btn k" href="#">Open live demo</a><a class="btn g" href="#">View threat evidence</a></div>
+<div class="kpis"><div><b>9/10</b><span>real attacks blocked</span></div><div><b>210</b><span>automated tests</span></div><div><b>0</b><span>dependencies</span></div></div>
+</div>
+<div class="mon">
+<div class="mh"><span>THREAT MONITOR</span><span class="r">● 3 BLOCKED</span></div>
+<div class="radar"><div class="g"></div><div class="g g2"></div><div class="g g3"></div><div class="sweep"></div><div class="blip b1"></div><div class="blip b2"></div><div class="blip b3"></div></div>
+<div class="log">
+<div class="t"># live traffic</div>
+<div class="row"><span class="at">BLOCK</span><code>' OR 1=1-- &nbsp;<span class="t">sql-injection · 12</span></code></div>
+<div class="row"><span class="at">BLOCK</span><code>&lt;script&gt;… &nbsp;<span class="t">xss · 9</span></code></div>
+<div class="row"><span class="wa">WATCH</span><code>../../etc &nbsp;<span class="t">path · 4</span></code></div>
+<div class="row"><span class="bl">PASS</span><code>normal login &nbsp;<span class="t">clean · 0</span></code></div>
+</div>
+</div>
+</div>
+</body></html>

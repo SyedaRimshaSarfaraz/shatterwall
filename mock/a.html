@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shatterwall</title>
+<style>
+@font-face{font-family:Site;src:url(../site/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:SiteMono;src:url(../site/fonts/jetbrains-mono.woff2) format("woff2");font-weight:500;font-display:swap}
+*{box-sizing:border-box;margin:0}
+:root{--bg:#05080b;--mono:SiteMono,ui-monospace,monospace;--cy:#35e0c4;--dim:#5f7488;--ink:#e7f1f0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:440 17px/1.6 Site,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;position:relative}
+body::before{content:"";position:fixed;inset:0;background:
+  linear-gradient(#0bf2cc0a 1px,transparent 1px) 0 0/100% 34px,
+  linear-gradient(90deg,#0bf2cc0a 1px,transparent 1px) 0 0/34px 100%;
+  mask:radial-gradient(120% 90% at 72% 20%,#000 30%,transparent 78%);opacity:.6}
+body::after{content:"";position:fixed;inset:0;background:radial-gradient(60% 55% at 78% 8%,#0e5a4e3d,transparent 60%),radial-gradient(50% 50% at 8% 100%,#0a3b5230,transparent 60%)}
+.wrap{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:0 44px;height:100%;display:flex;flex-direction:column}
+nav{display:flex;align-items:center;gap:30px;padding:26px 0;font-size:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:720;font-size:18px;letter-spacing:-.01em}
+.brand i{width:11px;height:11px;border-radius:2px;background:var(--cy);box-shadow:0 0 14px var(--cy);display:inline-block}
+nav a{color:var(--dim);text-decoration:none;font-size:14.5px}
+nav .sp{margin-left:auto}
+.live{color:var(--cy);font:600 13px var(--mono);display:flex;align-items:center;gap:8px}
+.live b{width:7px;height:7px;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy);animation:p 1.4s infinite}
+@keyframes p{50%{opacity:.25}}
+.hero{flex:1;display:grid;grid-template-columns:1.06fr .94fr;gap:56px;align-items:center;padding-bottom:40px}
+.kick{font:600 13px var(--mono);color:var(--cy);letter-spacing:.12em;text-transform:uppercase;margin-bottom:22px}
+h1{font-size:clamp(42px,5.2vw,66px);line-height:1.04;letter-spacing:-.035em;font-weight:760}
+h1 em{font-style:normal;color:var(--cy);text-shadow:0 0 28px #35e0c455}
+p.l{color:#aebccb;font-size:19px;line-height:1.55;max-width:42ch;margin:24px 0 32px}
+.cta{display:flex;gap:14px}
+.btn{font-weight:600;font-size:15.5px;padding:13px 24px;border-radius:9px;text-decoration:none}
+.btn.k{background:var(--cy);color:#02140f;box-shadow:0 0 28px #35e0c440}
+.btn.g{color:var(--ink);border:1px solid #1e3a3a}
+.meta{display:flex;gap:30px;margin-top:34px;font:500 13px var(--mono);color:var(--dim)}
+.meta b{color:var(--ink);font-weight:600}
+.term{background:#070d11cc;border:1px solid #16343a;border-radius:14px;overflow:hidden;box-shadow:0 40px 90px -40px #000,0 0 0 1px #0bf2cc14;backdrop-filter:blur(4px)}
+.tb{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid #12282d;font:600 12.5px var(--mono);color:var(--dim)}
+.tb i{width:9px;height:9px;border-radius:50%;background:#1d3a3f}.tb i:nth-child(2){background:#243}.tb i:nth-child(3){background:#2a2}
+.tb span{margin-left:8px}
+.tc{padding:18px 18px 22px;font:500 13.5px/1.9 var(--mono)}
+.tc .c{color:var(--dim)}.tc .in{color:var(--ink)}.tc .at{color:#ff7b86}
+.tc .ok{color:var(--cy)}.tc .n{color:#f4c04e}
+.bar{margin:14px 0 6px;height:5px;border-radius:3px;background:#102024;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0;width:82%;background:linear-gradient(90deg,#f4c04e,#ff6472);box-shadow:0 0 14px #ff647255}
+.verdict{display:inline-flex;align-items:center;gap:9px;margin-top:12px;font:700 13px var(--mono);color:var(--cy);background:#0c2a26;border:1px solid #16463f;padding:6px 12px;border-radius:7px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:32px}nav a:not(.sp){display:none}}
+</style></head><body>
+<div class="wrap">
+<nav><span class="brand"><i></i>Shatterwall</span><a href="#">Detection</a><a href="#">Live demo</a><a href="#">Evidence</a><a href="#">Docs</a><span class="sp live"><b></b>ENGINE ONLINE · 53 RULES</span></nav>
+<div class="hero">
+<div>
+<div class="kick">// rule-based web application firewall</div>
+<h1>Read every attack <em>before</em> it reaches your app.</h1>
+<p class="l">Shatterwall decodes, scores and explains every request in plain sight — one engine, 53 readable rules, zero dependencies.</p>
+<div class="cta"><a class="btn k" href="#">Launch live demo</a><a class="btn g" href="#">See the evidence</a></div>
+<div class="meta"><span><b>9/10</b> real attacks blocked</span><span><b>210</b> tests</span><span><b>0</b> dependencies</span></div>
+</div>
+<div class="term">
+<div class="tb"><i></i><i></i><i></i><span>shatterwall · inspect</span></div>
+<div class="tc">
+<div class="c"># incoming request</div>
+<div class="in">POST /login &nbsp;<span class="at">user=%2527%2520OR%25201%253D1--</span></div>
+<div class="c"># decoded</div>
+<div class="in">' OR 1=1--</div>
+<div class="n">+5</div> <span class="c">SQL-101 quote then always-true compare</span><br>
+<span class="n">+5</span> <span class="c">SQL-102 numeric tautology</span><br>
+<span class="n">+2</span> <span class="c">SQL-106 trailing comment</span>
+<div class="bar"><i></i></div>
+<div class="c">score 12 · threshold 5</div>
+<div class="verdict">■ REQUEST BLOCKED</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

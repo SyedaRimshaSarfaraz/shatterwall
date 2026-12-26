@@ -1,0 +1,78 @@
+{
+  "source": "swisskyrepo/PayloadsAllTheThings",
+  "method": "Payload replay through src/engine.js with NO rule changes; blank/comment lines dropped, payloads de-duplicated; each payload scored on its own.",
+  "generated": "2026-12-26T16:39:43.878Z",
+  "total": {
+    "payloads": 1359,
+    "balancedBlocked": 997,
+    "strictBlocked": 1012
+  },
+  "categories": [
+    {
+      "category": "Command Injection",
+      "payloads": 443,
+      "balancedBlocked": 218,
+      "strictBlocked": 228
+    },
+    {
+      "category": "NoSQL Injection",
+      "payloads": 26,
+      "balancedBlocked": 21,
+      "strictBlocked": 21
+    },
+    {
+      "category": "SQL Injection",
+      "payloads": 624,
+      "balancedBlocked": 507,
+      "strictBlocked": 508
+    },
+    {
+      "category": "Path Traversal",
+      "payloads": 140,
+      "balancedBlocked": 126,
+      "strictBlocked": 130
+    },
+    {
+      "category": "Cross-Site Scripting",
+      "payloads": 126,
+      "balancedBlocked": 125,
+      "strictBlocked": 125
+    }
+  ],
+  "exampleMisses": {
+    "Command Injection": [
+      "`",
+      "||",
+      "|",
+      ";",
+      "'",
+      "'\""
+    ],
+    "NoSQL Injection": [
+      "' } ], $comment:'successful MongoDB injection'",
+      "|| 1==1",
+      "\";return(true);var xyz='a",
+      "0;return true",
+      "{\"&exists\":false}"
+    ],
+    "SQL Injection": [
+      "'-'",
+      "' '",
+      "'&'",
+      "'^'",
+      "'*'",
+      "' or ''-'"
+    ],
+    "Path Traversal": [
+      "%2e%2e%2f%77%69%6e%6e%74%2f%73%79%73%74%65%6d%33%32%2f%63%6d%64%2e%65%78%65%3f%2f%63%2b%64%69%72%2b%63%3a%5c",
+      "../.htaccess",
+      ".htaccess",
+      "././.htaccess",
+      "%2e%2e%2f%2e%68%74%61%63%63%65%73%73",
+      "%2e%68%74%61%63%63%65%73%73"
+    ],
+    "Cross-Site Scripting": [
+      "<x 1=\">\" onxxx=1"
+    ]
+  }
+}

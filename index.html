@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Shatterwall is a small, readable web application firewall: 53 rules, a live demo you can attack, and an open test against OWASP Juice Shop. No dependencies.">
+<meta property="og:title" content="Shatterwall — a web application firewall you can read">
+<meta property="og:description" content="53 readable rules, a live demo you can attack, and an open test against a real vulnerable app.">
+<meta name="theme-color" content="#0a0c10">
+<title>Shatterwall — a web application firewall you can read</title>
+<link rel="stylesheet" href="site/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c10'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' transform='rotate(45 16 16)' fill='%23ffb13b'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#demo">Skip to the live demo</a>
+
+<header class="nav" id="top">
+  <a class="brand" href="#top" aria-label="Shatterwall home">
+    <span class="mark" aria-hidden="true"></span>
+    <span>Shatterwall</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#features">Detection</a>
+    <a href="#how">How it works</a>
+    <a href="#demo">Live demo</a>
+    <a href="#evidence">Evidence</a>
+    <a href="#deploy">Deploy</a>
+  </nav>
+  <div class="nav-stat" aria-hidden="true">
+    <span class="online"><i></i>Monitoring</span>
+    <span>Rules <b>53</b></span>
+    <span>Blocked <b>9/10</b></span>
+  </div>
+  <a class="nav-cta" href="#demo">Open demo</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="ln"></span>Rule-based web application firewall</p>
+      <h1>See the attack.<br><span class="amp">Stop the attack.</span></h1>
+      <p class="lede">Shatterwall inspects every request in real time, scores the threat, and shows you exactly why it was blocked — 53 readable rules, no black box.</p>
+      <div class="cta">
+        <a class="btn primary" href="#demo">Open live demo</a>
+        <a class="btn ghost" href="#evidence">View threat evidence</a>
+      </div>
+      <dl class="kpis">
+        <div><dt><b>9/10</b></dt><dd>real attacks blocked</dd></div>
+        <div><dt><b>210</b></dt><dd>automated tests</dd></div>
+        <div><dt><b>0</b></dt><dd>dependencies</dd></div>
+      </dl>
+    </div>
+
+    <figure class="monitor" aria-label="An illustration of Shatterwall monitoring traffic">
+      <div class="mon-head"><span>Threat monitor <em>· sample</em></span><span class="r"><i></i>2 blocked</span></div>
+      <div class="radar" aria-hidden="true">
+        <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+        <span class="cross cx"></span><span class="cross cy"></span>
+        <span class="sweep"></span>
+        <span class="blip b1"></span><span class="blip b2"></span><span class="blip b3 warn"></span>
+        <span class="core"></span>
+      </div>
+      <ol class="trace">
+        <li class="block"><span class="v">BLOCK</span><code>' OR 1=1--</code><span class="m">sql-injection · 12</span></li>
+        <li class="block"><span class="v">BLOCK</span><code>&lt;script&gt;fetch(…)</code><span class="m">xss · 9</span></li>
+        <li class="watch"><span class="v">WATCH</span><code>../../etc/passwd</code><span class="m">path · 4</span></li>
+        <li class="pass"><span class="v">PASS</span><code>normal login</code><span class="m">clean · 0</span></li>
+      </ol>
+      <figcaption class="mon-note">Illustration of a monitoring session — not live traffic.</figcaption>
+    </figure>
+  </section>
+
+  <section id="features" class="band" aria-labelledby="h-feat">
+    <div class="band-head">
+      <p class="kicker">01 — Coverage</p>
+      <h2 id="h-feat">One engine against the whole list.</h2>
+      <p>The same detection code runs in the browser demo, in the Node server, and in the test suite. It covers the common web attack families, each with readable rules and a worked example.</p>
+    </div>
+    <div class="scroll"><table class="families" id="families">
+      <thead><tr><th scope="col">Attack family</th><th scope="col">Rules</th><th scope="col">Example it blocks</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <section id="how" class="band tint" aria-labelledby="h-how">
+    <div class="band-head">
+      <p class="kicker">02 — Method</p>
+      <h2 id="h-how">How a request is judged.</h2>
+      <p>Every value in a request &mdash; the path, query, headers, cookies and body &mdash; goes through the same three steps.</p></div>
+    <ol class="steps">
+      <li><span class="step-k">Decode</span><h3>See through the disguise</h3><p>URL encoding, HTML entities, overlong UTF-8 and unicode tricks are peeled back, up to five layers, so <code>%2527</code> becomes <code>'</code>. Null bytes and zero-width characters are treated as evasion on their own.</p></li>
+      <li><span class="step-k">Score</span><h3>Add up the evidence</h3><p>Each of the 53 rules that matches adds 2, 3 or 5 points. Weak signals can add up, and no single weak match blocks on its own.</p></li>
+      <li><span class="step-k">Decide</span><h3>Block at a threshold</h3><p>Balanced blocks at 5 points, Strict at 3. The verdict comes with the exact rules and the decoded text, so a decision is never a black box.</p></li>
+    </ol>
+  </section>
+
+  <section id="demo" class="demo" aria-labelledby="h-demo">
+    <div class="band-head light">
+      <p class="kicker">03 — Live demo</p>
+      <h2 id="h-demo">Try to break in.</h2>
+      <p>This login is genuinely injectable. Get in as <b>admin</b> and watch Shatterwall score your request in real time, across four levels of defence.</p>
+    </div>
+
+    <div class="console">
+      <div class="console-main">
+        <canvas id="scene" aria-hidden="true"></canvas>
+        <canvas id="words" role="img" aria-label="A 3D bank inside a glowing shield. Requests fly in as text; blocked ones shatter on the shield and missed ones reach the bank."></canvas>
+        <dl class="hud">
+          <div><dt>Blocked</dt><dd id="n-stop">0</dd></div>
+          <div><dt>Got through</dt><dd id="n-thru">0</dd></div>
+          <div><dt>False alarms</dt><dd id="n-false">0</dd></div>
+        </dl>
+        <ol class="feed" id="feed" aria-label="Latest requests"></ol>
+        <div class="tools">
+          <button id="surge">Replay attack burst</button>
+          <button id="pause" aria-pressed="false">Pause traffic</button>
+          <button id="sound" aria-pressed="false">Sound off</button>
+        </div>
+      </div>
+
+      <section class="panel" aria-labelledby="p-title">
+        <h3 id="p-title" class="vh">Attack console</h3>
+        <div class="modes" role="radiogroup" aria-label="Defence">
+          <button role="radio" data-mode="off"><b>No shield</b><span>Unprotected</span></button>
+          <button role="radio" data-mode="balanced"><b>Balanced</b><span>Blocks at 5</span></button>
+          <button role="radio" data-mode="strict"><b>Strict</b><span>Blocks at 3</span></button>
+          <button role="radio" data-mode="fixed"><b>Fixed code</b><span>Parameterised</span></button>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Target">
+          <button role="tab" id="t-login" aria-controls="form">Login</button>
+          <button role="tab" id="t-search" aria-controls="form">File search</button>
+          <button role="tab" id="t-comment" aria-controls="form">Feedback</button>
+        </div>
+        <form id="form" role="tabpanel" autocomplete="off">
+          <div id="f-login">
+            <div class="field"><label for="username">Username</label><input id="username" spellcheck="false" autocapitalize="off"></div>
+            <div class="field"><label for="password">Password</label><input id="password" spellcheck="false" autocapitalize="off"></div>
+            <p class="sql" aria-label="The SQL query this builds" id="sql"></p>
+          </div>
+          <div id="f-search" hidden><div class="field"><label for="search">File</label><input id="search" spellcheck="false" autocapitalize="off"></div></div>
+          <div id="f-comment" hidden><div class="field"><label for="comment">Comment</label><input id="comment" spellcheck="false" autocapitalize="off"></div></div>
+          <div class="meter"><span id="score">Suspicion 0</span><div class="track"><i id="fill"></i><em id="mark"></em></div></div>
+          <div class="go"><button class="fire" type="submit">Send request</button><button type="button" id="hint">Hint</button><button type="button" id="random">Load a sample</button></div>
+        </form>
+        <p id="result" role="status"></p>
+      </section>
+    </div>
+
+    <div class="xray-wrap">
+      <h3>Inside your last request</h3>
+      <div id="xray"></div>
+    </div>
+  </section>
+
+  <section id="evidence" class="band" aria-labelledby="h-ev">
+    <div class="band-head">
+      <p class="kicker">04 — Evidence</p>
+      <h2 id="h-ev">Tested against a real target.</h2>
+      <p>Shatterwall's own benchmark uses payloads written alongside its rules. To test it honestly, it was put in front of <a href="https://github.com/juice-shop/juice-shop">OWASP Juice Shop</a>, a deliberately vulnerable practice app, and sent real attacks. Of ten that work against the bare app, Shatterwall blocks nine.</p>
+    </div>
+    <div class="scroll"><table class="evidence">
+      <thead><tr><th scope="col">Attack</th><th scope="col">Category</th><th scope="col">Works on app</th><th scope="col">Shatterwall</th></tr></thead>
+      <tbody id="evidence-rows"></tbody>
+    </table></div>
+    <p class="caption">The one miss is an open redirect: its value is a valid external URL, and any rule wide enough to catch it would block ordinary links. The real fix belongs in the application. Full write-up and a script to reproduce it: <a href="docs/juice-shop-test.md">docs/juice-shop-test.md</a>.</p>
+  </section>
+
+  <section id="accuracy" class="band tint" aria-labelledby="h-acc">
+    <div class="band-head">
+      <p class="kicker">05 — Accuracy</p>
+      <h2 id="h-acc">Where it succeeds, and where it fails.</h2>
+      <p>Every tile below is a real test, run in your browser right now. Pick any tile to load it into the demo above.</p></div>
+    <div class="pick" role="group" aria-label="Test set">
+      <button data-set="outside" aria-pressed="true">Independent tests</button>
+      <button data-set="own" aria-pressed="false">Project samples</button>
+    </div>
+    <p class="sum" id="sum" role="status"></p>
+    <ul class="key"><li class="caught">Attack blocked</li><li class="missed">Attack missed</li><li class="passed">Harmless allowed</li><li class="wrong">Harmless blocked</li></ul>
+    <div id="wall"></div>
+    <p class="readout" id="readout">Point at a tile to read it.</p>
+    <p class="caption" id="setnote"></p>
+  </section>
+
+  <section id="deploy" class="band" aria-labelledby="h-dep">
+    <div class="split">
+      <div class="band-head">
+        <p class="kicker">06 — Deploy</p>
+        <h2 id="h-dep">Put it in front of your app.</h2>
+        <p>The same rules run as a dependency-free Node reverse proxy or as middleware. Start in monitor mode to find false alarms before you block anything.</p>
+        <dl class="facts">
+          <div><dt>Checked</dt><dd>Path, query, cookies, common headers, form fields, JSON, and file names in uploads</dd></div>
+          <div><dt>Refused</dt><dd>Oversized, compressed, very slow and malformed request bodies</dd></div>
+          <div><dt>Out of scope</dt><dd>Response bodies and file contents. WebSocket connections are turned away.</dd></div>
+        </dl>
+        <p class="caption">For a production site, use a maintained firewall such as ModSecurity or Coraza with the OWASP Core Rule Set.</p>
+      </div>
+      <pre class="term" tabindex="0" aria-label="Terminal session"><span class="pc">$</span> <b>node server/cli.js proxy --target http://localhost:3000</b>
+Shatterwall (balanced) is protecting http://localhost:3000
+at http://127.0.0.1:8080
+
+<span class="pc">$</span> <b>curl -d "username=admin'--" :3000/login</b>
+<span class="bad">Welcome, admin</span>
+
+<span class="pc">$</span> <b>curl -d "username=admin'--" :8080/login</b>
+<span class="good">{"error":"Request blocked by Shatterwall", …}</span>
+
+<span class="pc">$</span> <b>node server/cli.js scan "%2527%2520OR%25201%253D1--"</b>
+<span class="good">BLOCKED</span>  score 12, limit 5
+decoded  ' OR 1=1--
+  +5  SQL-101  quote then an always-true comparison</pre>
+    </div>
+  </section>
+
+  <section id="rules-section" class="band tint" aria-labelledby="h-rules">
+    <div class="band-head">
+      <p class="kicker">07 — Rulebook</p>
+      <h2 id="h-rules">All <span id="rulecount">53</span> rules, in the open.</h2>
+      <p>Each match adds points. Balanced blocks at 5, Strict at 3. Nothing is hidden.</p></div>
+    <label class="vh" for="filter">Filter rules</label>
+    <input id="filter" type="search" spellcheck="false" placeholder="Filter by ID, attack or description">
+    <div class="scroll tall" tabindex="0" role="region" aria-label="Detection rules"><table id="rules"><thead><tr><th scope="col">Rule</th><th scope="col">Points</th><th scope="col">Looks for</th><th scope="col">Pattern</th></tr></thead><tbody></tbody></table></div>
+    <details class="log-d"><summary>Event log for this visit</summary><button id="export">Export JSON</button><div id="log" tabindex="0" role="region" aria-label="Event log"></div></details>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-main">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span><span>Shatterwall</span></a>
+    <p>A readable web application firewall. For education only — it runs in the browser and cannot protect a live website on its own.</p>
+  </div>
+  <p class="foot-meta">Created by Syeda Rimsha Sarfaraz · built with AI assistance · independent tests from <a href="https://github.com/wallarm/gotestwaf">GoTestWAF</a> and <a href="https://github.com/juice-shop/juice-shop">OWASP Juice Shop</a>.</p>
+</footer>
+<noscript>Shatterwall's demo needs JavaScript.</noscript>
+<script src="src/engine.js"></script>
+<script src="src/sql.js"></script>
+<script src="src/corpus.js"></script>
+<script src="benchmark/gotestwaf.js"></script>
+<script src="benchmark/juice-shop-data.js"></script>
+<script src="site/scene.js"></script>
+<script src="site/app.js"></script>
+</body>
+</html>
