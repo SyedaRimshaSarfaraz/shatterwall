@@ -1,6 +1,8 @@
-# Shatterwall: Break into this bank
+# Shatterwall
 
-A bank login you can really inject, and a small web application firewall (WAF) that tries to stop you. Beat it in the browser, then run the same firewall in front of a real app.
+A web application firewall you can read. It scores each request against 53 rules, blocks attacks and explains every decision.
+
+**[Try the live demo](https://syedarimshasarfaraz.github.io/shatterwall/)**
 
 ![The shield blocks admin'-- and then misses ' OR true OR '](docs/media/preview.gif)
 
