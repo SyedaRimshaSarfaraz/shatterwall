@@ -199,7 +199,7 @@
     const known = listed(true), harmless = !known && !!listed(false), cat = (known && known.cat) || top.r.category || "SQL Injection";
     const [damage, fix] = IMPACT[cat] || IMPACT["SQL Injection"];
     const sql = tab === "login" ? ShatterwallSQL[fixed ? "loginSafe" : "login"]($("username").value, $("password").value) : null;
-    const leaked = sql && sql.injected ? sql.rows : [];
+    const leaked = !stop && sql && sql.injected ? sql.rows : [];
     let kind = "ok", cls = "", msg;
     if (stop) {
       kind = harmless ? "false" : "stop"; cls = "stop";
